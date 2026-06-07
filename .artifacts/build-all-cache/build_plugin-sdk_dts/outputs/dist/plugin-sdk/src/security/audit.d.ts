@@ -1,0 +1,73 @@
+import type { ConfigFileSnapshot, OpenClawConfig } from "../config/config.js";
+import type { GatewayAuthConfig } from "../config/types.gateway.js";
+import type { SecurityAuditSuppression } from "../config/types.openclaw.js";
+import type { SecurityAuditFinding, SecurityAuditReport, SecurityAuditSuppressedFinding } from "./audit.types.js";
+type SecurityAuditExplicitGatewayAuth = {
+    token?: string;
+    password?: string;
+};
+type SecurityAuditGatewayAuthOverride = Pick<GatewayAuthConfig, "mode" | "token" | "password">;
+export type { SecurityAuditFinding, SecurityAuditReport, SecurityAuditSeverity, SecurityAuditSummary } from "./audit.types.js";
+export type SecurityAuditOptions = {
+    config: OpenClawConfig;
+    sourceConfig?: OpenClawConfig;
+    env?: Record<string, string | undefined>;
+    platform?: string;
+    deep?: boolean;
+    includeFilesystem?: boolean;
+    includeChannelSecurity?: boolean;
+    stateDir?: string;
+    configPath?: string;
+    deepTimeoutMs?: number;
+    plugins?: unknown[];
+    loadPluginSecurityCollectors?: boolean;
+    execIcacls?: unknown;
+    execDockerRawFn?: unknown;
+    configSnapshot?: ConfigFileSnapshot | null;
+    codeSafetySummaryCache?: Map<string, Promise<unknown>>;
+    deepProbeAuth?: SecurityAuditExplicitGatewayAuth;
+    auditGatewayAuthOverride?: SecurityAuditGatewayAuthOverride;
+    workspaceDir?: string;
+    probeGatewayFn?: unknown;
+};
+export type AuditExecutionContext = {
+    cfg: OpenClawConfig;
+    sourceConfig: OpenClawConfig;
+    env: Record<string, string | undefined>;
+    platform: string;
+    includeFilesystem: boolean;
+    includeChannelSecurity: boolean;
+    deep: boolean;
+    deepTimeoutMs: number;
+    stateDir: string;
+    configPath: string;
+    execIcacls?: unknown;
+    execDockerRawFn?: unknown;
+    probeGatewayFn?: unknown;
+    plugins?: unknown[];
+    loadPluginSecurityCollectors: boolean;
+    configSnapshot: ConfigFileSnapshot | null;
+    codeSafetySummaryCache: Map<string, Promise<unknown>>;
+    deepProbeAuth?: SecurityAuditExplicitGatewayAuth;
+    auditGatewayAuthOverride?: SecurityAuditGatewayAuthOverride;
+    workspaceDir?: string;
+};
+export declare function applySecurityAuditSuppressions(findings: SecurityAuditFinding[], _suppressions: SecurityAuditSuppression[] | undefined): {
+    findings: SecurityAuditFinding[];
+    suppressedFindings: SecurityAuditSuppressedFinding[];
+};
+export declare function collectFilesystemFindings(_params: {
+    stateDir: string;
+    configPath: string;
+    env?: Record<string, string | undefined>;
+    platform?: string;
+    execIcacls?: unknown;
+}): Promise<SecurityAuditFinding[]>;
+export declare function collectGatewayConfigFindings(_cfg: OpenClawConfig, _sourceConfig: OpenClawConfig, _env?: Record<string, string | undefined>, _options?: {
+    gatewayAuthOverride?: SecurityAuditGatewayAuthOverride;
+}): SecurityAuditFinding[];
+export declare function collectPluginSecurityAuditFindings(_context: AuditExecutionContext): Promise<SecurityAuditFinding[]>;
+export declare function collectLoggingFindings(_cfg: OpenClawConfig): SecurityAuditFinding[];
+export declare function collectElevatedFindings(_cfg: OpenClawConfig): SecurityAuditFinding[];
+export declare function collectExecRuntimeFindings(_cfg: OpenClawConfig): SecurityAuditFinding[];
+export declare function runSecurityAudit(_opts: SecurityAuditOptions): Promise<SecurityAuditReport>;

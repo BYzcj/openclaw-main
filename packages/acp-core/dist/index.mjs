@@ -1,0 +1,15 @@
+import { a as toAcpRuntimeError, c as redactSensitiveText, i as isAcpRuntimeError, l as stringifyNonErrorCause, n as AcpRuntimeError, o as withAcpRuntimeErrorBoundary, r as formatAcpErrorChain, s as configureAcpErrorRedactor, t as ACP_ERROR_CODES } from "./errors-B_W4aC5J.mjs";
+import { r as normalizeOptionalString } from "./string-coerce-BB-rh2Rz.mjs";
+import { readBool, readNonNegativeInteger, readNumber, readString } from "./meta.mjs";
+import "./normalize-text.mjs";
+import { t as resolveIntegerOption } from "./numeric-options-BVDMzmcE.mjs";
+import { t as asOptionalRecord } from "./record-shared-CvZ5p3IY.mjs";
+import { isParentOwnedBackgroundAcpSession, isRequesterParentOfBackgroundAcpSession } from "./session-interaction-mode.mjs";
+import { toAcpSessionLineageMeta } from "./session-lineage-meta.mjs";
+import { createInMemorySessionStore, defaultAcpSessionStore } from "./session.mjs";
+import { normalizeAcpProvenanceMode } from "./types.mjs";
+import { formatAcpRuntimeErrorText, toAcpRuntimeErrorText } from "./runtime/error-text.mjs";
+import { createIdentityFromEnsure, createIdentityFromHandleEvent, createIdentityFromStatus, identityEquals, identityHasStableSessionId, isSessionIdentityPending, mergeSessionIdentity, resolveRuntimeHandleIdentifiersFromIdentity, resolveRuntimeResumeSessionId, resolveSessionIdentityFromMeta } from "./runtime/session-identity.mjs";
+import { ACP_SESSION_IDENTITY_RENDERER_VERSION, resolveAcpSessionCwd, resolveAcpSessionIdentifierLines, resolveAcpSessionIdentifierLinesFromIdentity, resolveAcpThreadSessionDetailLines } from "./runtime/session-identifiers.mjs";
+import "./runtime/types.mjs";
+export { ACP_ERROR_CODES, ACP_SESSION_IDENTITY_RENDERER_VERSION, AcpRuntimeError, asOptionalRecord as asRecord, configureAcpErrorRedactor, createIdentityFromEnsure, createIdentityFromHandleEvent, createIdentityFromStatus, createInMemorySessionStore, defaultAcpSessionStore, formatAcpErrorChain, formatAcpRuntimeErrorText, identityEquals, identityHasStableSessionId, isAcpRuntimeError, isParentOwnedBackgroundAcpSession, isRequesterParentOfBackgroundAcpSession, isSessionIdentityPending, mergeSessionIdentity, normalizeAcpProvenanceMode, normalizeOptionalString as normalizeText, readBool, readNonNegativeInteger, readNumber, readString, redactSensitiveText, resolveAcpSessionCwd, resolveAcpSessionIdentifierLines, resolveAcpSessionIdentifierLinesFromIdentity, resolveAcpThreadSessionDetailLines, resolveIntegerOption, resolveRuntimeHandleIdentifiersFromIdentity, resolveRuntimeResumeSessionId, resolveSessionIdentityFromMeta, stringifyNonErrorCause, toAcpRuntimeError, toAcpRuntimeErrorText, toAcpSessionLineageMeta, withAcpRuntimeErrorBoundary };

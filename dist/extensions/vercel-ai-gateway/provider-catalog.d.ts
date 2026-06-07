@@ -1,0 +1,2 @@
+import { n as buildVercelAiGatewayProvider, t as buildStaticVercelAiGatewayProvider } from "../../provider-catalog-CE_uMLl9.js";
+export { buildStaticVercelAiGatewayProvider, buildVercelAiGatewayProvider };

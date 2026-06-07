@@ -1,0 +1,17 @@
+import { i as resolveAgentModelPrimaryValue } from "./model-input-B2zxl6MM.js";
+import { r as logConfigUpdated } from "./logging-Cvp_MWCR.js";
+import { d as updateConfig, t as applyDefaultModelPrimaryUpdate } from "./shared-DRETSJAN.js";
+//#region src/commands/models/set-image.ts
+async function modelsSetImageCommand(modelRaw, runtime) {
+	const updated = await updateConfig((cfg) => {
+		return applyDefaultModelPrimaryUpdate({
+			cfg,
+			modelRaw,
+			field: "imageModel"
+		});
+	});
+	logConfigUpdated(runtime);
+	runtime.log(`Image model: ${resolveAgentModelPrimaryValue(updated.agents?.defaults?.imageModel) ?? modelRaw}`);
+}
+//#endregion
+export { modelsSetImageCommand };
